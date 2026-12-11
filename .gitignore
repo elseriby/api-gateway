@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+*.db
+backend/files/
+gateway/anomaly_model.joblib
+sqlmap_out*/
+.vscode/
+.idea/
+Thumbs.db
