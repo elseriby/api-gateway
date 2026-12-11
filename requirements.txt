@@ -1,0 +1,13 @@
+# Versions below are the ones the project was developed and tested with (Python 3.14, Windows 11)
+fastapi==0.165.0
+uvicorn==0.55.0
+httpx==0.29.0
+pyjwt==2.15.1
+scikit-learn==1.9.1
+numpy==2.5.5
+joblib==1.6.0
+pandas==3.1.1
+streamlit==1.67.0
+
+# Optional (extra attack tests only):
+# sqlmap==1.10.11
