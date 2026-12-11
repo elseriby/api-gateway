@@ -10,6 +10,18 @@ A reverse-proxy gateway that protects a deliberately vulnerable API with authent
 
 ---
 
+## Team
+
+| Member | ID | Role |
+|---|---|---|
+| Mohamed Adel | 221008745 | Gateway core, JWT, RBAC, rate limiting, size limits |
+| Muslim Eslam | 231001070 | WAF, ML detector, auto-ban |
+| Rowan Mohamed | 231003303 | Dashboard, security headers, testing, documentation |
+
+Lecturer: Dr. Emad Ramadan
+
+---
+
 ## How it works
 
 ![Architecture](docs/architecture.png)
@@ -63,7 +75,7 @@ api-gateway/
 Windows (PowerShell):
 
 ```powershell
-git clone <YOUR_REPO_URL>
+git clone https://github.com/elseriby/api-gateway.git
 cd api-gateway
 python -m venv venv
 venv\Scripts\activate
@@ -73,7 +85,7 @@ pip install -r requirements.txt
 Linux / macOS:
 
 ```bash
-git clone <YOUR_REPO_URL>
+git clone https://github.com/elseriby/api-gateway.git
 cd api-gateway
 python3 -m venv venv
 source venv/bin/activate
@@ -97,10 +109,10 @@ uvicorn main:app --port 8080 --no-server-header
 ```
 
 The anomaly model trains automatically on the first start (`gateway/anomaly_model.joblib`).
-Optional: set a fixed JWT secret so tokens survive a restart (otherwise a random one is generated each start):
+Optional: set a fixed JWT secret before starting the gateway so tokens survive a restart (otherwise a random one is generated each start):
 
 ```powershell
-$env:JWT_SECRET = "my-lab-secret"
+$env:JWT_SECRET = "my-lab-secret-key-for-the-project-2026"
 ```
 
 **Terminal 3 - dashboard**
@@ -157,6 +169,7 @@ The first command finds the injection. Through the gateway most requests are blo
 ```powershell
 cd gateway
 python ml_detector.py        # train and save the model
+python ml_detector.py eval   # evaluate (detection rate and false positives)
 ```
 
 - Model: `IsolationForest` (200 trees) trained on 2,000 synthetic normal requests.
