@@ -15,8 +15,8 @@ A reverse-proxy gateway that protects a deliberately vulnerable API with authent
 | Member | ID | Role |
 |---|---|---|
 | Mohamed Adel | 221008745 | Gateway core, JWT, RBAC, rate limiting, size limits |
-| Muslim Eslam | 231001070 | WAF, ML detector, auto-ban |
-| Rowan Mohamed | 231003303 | Dashboard, security headers, testing, documentation |
+| Rowan Mohamed | 231003303 | WAF, ML detector, auto-ban |
+| Muslim Eslam | 231001070 | Dashboard, security headers, testing, documentation |
 
 Lecturer: Dr. Emad Ramadan
 
